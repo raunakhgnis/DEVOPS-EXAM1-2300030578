@@ -3,8 +3,9 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import './style.css'
 
-const BASE_URL = import.meta.env.VITE_API_URL;
-const API_URL = `${BASE_URL}/productapi`;
+let BASE_URL = import.meta.env.VITE_API_URL;
+if (!BASE_URL || BASE_URL === 'undefined') BASE_URL = '';
+const API_URL = BASE_URL ? `${BASE_URL}/productapi` : '/productapi';
 
 function AddProduct() {
   const [product, setProduct] = useState({ name: "", description: "", price: "" });

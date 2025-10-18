@@ -2,8 +2,9 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
 
-const BASE_URL = import.meta.env.VITE_API_URL;
-const API_URL = `${BASE_URL}/productapi`;
+let BASE_URL = import.meta.env.VITE_API_URL;
+if (!BASE_URL || BASE_URL === 'undefined') BASE_URL = '';
+const API_URL = BASE_URL ? `${BASE_URL}/productapi` : '/productapi';
 
 function ProductList() {
   const [products, setProducts] = useState([]);
